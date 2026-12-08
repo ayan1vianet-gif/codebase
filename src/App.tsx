@@ -1,15 +1,41 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import { InteractionEventEngine } from './events/EventsEngine.ts'
 
 function App() {
   const [count, setCount] = useState(0)
+  const elemRef = useRef<HTMLDivElement>(null)
+  const engineRef = useRef<InteractionEventEngine | null>(null)
+
+  useEffect(() => {
+    if (!elemRef.current || engineRef.current) return
+
+    const engine = new InteractionEventEngine()
+    engine.attachHTML(elemRef.current)
+    engineRef.current = engine
+  }, [])
 
   return (
     <>
       <section id="center">
+        <div
+          ref={elemRef}
+          tabIndex={0}
+          style={{
+            padding: '24px',
+            border: '2px dashed #646cff',
+            borderRadius: '8px',
+            marginBottom: '16px',
+            cursor: 'pointer',
+            outline: 'none',
+          }}
+        >
+          Simple Interactive Element (Click, move pointer, or focus &amp; type)
+        </div>
+
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
